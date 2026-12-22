@@ -25,6 +25,7 @@ repositories {
 }
 
 ext {
+    set('testcontainers.version', '1.21.4')
     set('springCloudGcpVersion', "5.0.0")
     set('springCloudVersion', "2023.0.0")
 }
@@ -50,6 +51,7 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok'
     testAnnotationProcessor 'org.projectlombok:lombok'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.testcontainers:mysql'
     implementation group: 'org.springframework.cloud', name: 'spring-cloud-gcp-starter', version: '1.2.8.RELEASE'
     implementation group: 'org.springframework.cloud', name: 'spring-cloud-gcp-storage', version: '1.2.8.RELEASE'
     implementation group: 'ch.qos.logback.contrib', name: 'logback-json-classic', version: '0.1.5'
