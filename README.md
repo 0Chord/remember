@@ -1,5 +1,9 @@
 # remember
 
+> [커뮤니티 서버에서 채널을 지울 때 첨부 이미지가 남던 문제와 해결 과정](./src/backend/community-service/README.md)
+>
+> [수정 코드](./src/backend/community-service/src/main/java/harmony/communityservice/board/board/adapter/out/persistence/BoardCommandPersistenceAdapter.java#L40-L65) / [MySQL 통합 테스트](./src/backend/community-service/src/test/java/harmony/communityservice/board/board/application/service/ChannelBoardImageDeletionTest.java#L64-L147)
+
 - 스마일게이트 개발 캠프 2023 - Remember
 - 개발 기간 : 2023.12 ~ 2024.02
 
