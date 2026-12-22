@@ -9,20 +9,6 @@ import org.springframework.data.repository.query.Param;
 
 interface BoardCommandRepository extends JpaRepository<BoardEntity, BoardIdJpaVO> {
 
-
-    @Query("select b.boardId from BoardEntity b where b.channelId = :channelId")
-    List<BoardIdJpaVO> findIdsByChannelId(@Param("channelId") ChannelIdJpaVO channelId);
-
-    @Modifying
-    @Query(value = "delete from image as i where i.board_id in "
-            + "(select b.board_id from board as b "
-            + "where b.channel_id = :channelId)", nativeQuery = true)
-    void deleteImagesByChannelId(@Param("channelId") Long channelId);
-
-    @Modifying
-    @Query("delete from BoardEntity b where b.channelId = :channelId")
-    void deleteBoardsByChannelId(@Param("channelId") ChannelIdJpaVO channelId);
-
     @Modifying
     @Query("delete from BoardEntity b where b.boardId = :boardId and b.writerInfo.writerId = :writerId")
     void deleteByBoardId(@Param("boardId") BoardIdJpaVO boardId, @Param("writerId") Long writerId);

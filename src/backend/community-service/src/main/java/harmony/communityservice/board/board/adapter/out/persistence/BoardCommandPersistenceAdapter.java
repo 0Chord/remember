@@ -39,29 +39,27 @@ class BoardCommandPersistenceAdapter implements RegisterBoardPort, ModifyBoardPo
 
     @Override
     public List<BoardId> deleteChannelBoards(ChannelId channelId) {
-        List<BoardId> boardIds = boardCommandRepository.findIdsByChannelId(ChannelIdJpaVO.make(channelId.getId()))
-                .stream()
-                .map(boardIdJpaVO -> BoardId.make(boardIdJpaVO.getId()))
-                .toList();
-        boardCommandRepository.deleteBoardsByChannelId(ChannelIdJpaVO.make(channelId.getId()));
-        boardCommandRepository.deleteImagesByChannelId(channelId.getId());
-        return boardIds;
+        return deleteInChannels(List.of(channelId));
     }
 
     @Override
     public List<BoardId> deleteInChannels(List<ChannelId> channelIds) {
-        List<Long> ids = channelIds.stream()
-                .map(ChannelId::getId)
-                .toList();
-        List<ChannelIdJpaVO> channelIdJpaVOS = channelIds.stream()
-                .map(channelId -> ChannelIdJpaVO.make(channelId.getId()))
-                .toList();
-        List<BoardId> boardIds = boardCommandRepository.findAllByChannelIds(channelIdJpaVOS)
+        if (channelIds.isEmpty()) {
+            return List.of();
+        }
+        List<Long> ids = channelIds.stream().map(ChannelId::getId).toList();
+        List<ChannelIdJpaVO> channels = ids.stream().map(ChannelIdJpaVO::make).toList();
+        List<BoardId> boardIds = boardCommandRepository.findAllByChannelIds(channels)
                 .stream()
-                .map(boardIdJpaVO -> BoardId.make(boardIdJpaVO.getId()))
+                .map(id -> BoardId.make(id.getId()))
                 .toList();
+        if (boardIds.isEmpty()) {
+            return boardIds;
+        }
+
+        // 이미지 삭제 쿼리가 채널을 찾으려면 게시글이 남아 있어야 한다.
         boardCommandRepository.deleteImagesByChannelIds(ids);
-        boardCommandRepository.deleteAllByChannelIds(channelIdJpaVOS);
+        boardCommandRepository.deleteAllByChannelIds(channels);
 
         return boardIds;
     }
